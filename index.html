@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>AI Innovation Lab Bangalore – 3D walkthrough</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#f3f7fb;--mute:#a9b7c6;--panel:rgba(7,18,32,.78);--line:rgba(255,255,255,.14);--blue:#1b8fd6;--green:#62d84e}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#0b1522;color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+canvas#c:active{cursor:grabbing}
+h1,h2{font-family:"Barlow Condensed",Inter,sans-serif;font-weight:600;line-height:1.05;margin:0}
+.panel{background:var(--panel);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:14px}
+#top{position:fixed;top:16px;left:16px;padding:14px 18px;max-width:min(440px,calc(100vw - 32px))}
+#top h1{font-size:clamp(24px,3.2vw,34px)}
+#top p{margin:4px 0 0;color:var(--mute);font-size:14px}
+#info{position:fixed;top:16px;right:16px;width:min(340px,calc(100vw - 32px));padding:16px 18px}
+#info .n{font:600 13px Inter;color:var(--green)}
+#info h2{font-size:28px;margin:4px 0 8px}
+#info .q{font-family:"Barlow Condensed",sans-serif;font-size:21px;line-height:1.15;color:#7cc7f5;margin:0 0 12px}
+#info dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:14px}
+#info dt{color:var(--mute)}#info dd{margin:0}
+#opt{display:none;gap:6px;margin-top:12px}
+#opt.on{display:flex}
+#opt button{flex:1;height:36px;border-radius:9px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);font:500 14px Inter;cursor:pointer}
+#opt button[aria-pressed=true]{background:#fff;color:#0b1522;border-color:#fff}
+#map{position:fixed;left:16px;bottom:92px;width:240px;padding:10px}
+#map svg{display:block;width:100%;height:auto}
+#map .cap{font-size:13px;color:var(--mute);margin:0 0 4px}
+#map .z{cursor:pointer}
+#bar{position:fixed;left:16px;right:16px;bottom:16px;display:flex;gap:10px;align-items:center;padding:8px}
+#play{flex:none;height:44px;padding:0 18px;border-radius:10px;border:0;background:var(--blue);color:#fff;font:600 15px Inter;cursor:pointer}
+#play:focus-visible,.chip:focus-visible,#opt button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+#stops{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex:1}
+.chip{flex:none;height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);font:500 14px Inter;cursor:pointer;white-space:nowrap}
+.chip b{color:var(--green);margin-right:6px}
+.chip[aria-current=true]{background:#fff;color:#0b1522;border-color:#fff}
+.chip[aria-current=true] b{color:var(--blue)}
+#hint{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);padding:6px 12px;font-size:13px;color:var(--mute);white-space:nowrap;transition:opacity .6s}
+#labels{position:fixed;inset:0;pointer-events:none}
+.lbl{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;display:flex;align-items:center;gap:8px;padding:5px 12px 5px 5px;border-radius:999px;background:rgba(7,18,32,.82);border:1px solid var(--line);color:#fff;font:500 13px Inter;white-space:nowrap;cursor:pointer;transition:opacity .25s}
+.lbl i{font-style:normal;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--blue);font-weight:600}
+#fade{position:fixed;inset:0;background:#0b1522;opacity:0;pointer-events:none;transition:opacity .35s ease;z-index:3}
+#fade p{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;font:600 30px "Barlow Condensed",Inter,sans-serif;color:#fff;letter-spacing:.02em}
+#load{position:fixed;inset:0;display:grid;place-items:center;background:#0b1522;z-index:5;transition:opacity .8s}
+#load div{text-align:center}#load h2{font-size:34px}#load p{color:var(--mute)}
+#bar .note{flex:none;font-size:13px;color:var(--mute);padding:0 6px}
+@media(max-width:900px){#map{display:none}#bar .note{display:none}}
+@media(max-width:700px){#info{top:auto;bottom:84px;right:16px;padding:12px 14px}#info h2{font-size:22px}#info .q{font-size:17px}#info dl{font-size:13px}#hint{display:none}#top{padding:10px 14px}#top p{display:none}}
+body.cap #top,body.cap #info,body.cap #map,body.cap #bar,body.cap #hint,body.cap #labels,body.cap #fade{display:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<header id="top" class="panel"><h1>Infosys–ServiceNow AI Innovation Lab, Bangalore</h1><p>Floor branding walkthrough · B37 second floor · concept artwork at the measured wall sizes</p></header>
+<aside id="info" class="panel" aria-live="polite"><div class="n" id="in"></div><h2 id="it"></h2><p class="q" id="iq"></p><dl><dt>Print size</dt><dd id="is"></dd><dt>Where</dt><dd id="iw"></dd></dl><div id="opt" role="group" aria-label="Artwork option"><button data-o="a" aria-pressed="true">Option A</button><button data-o="b" aria-pressed="false">Option B</button></div></aside>
+<div id="map" class="panel"><p class="cap">Zone map · schematic, not to scale</p><svg id="plan" viewBox="0 0 300 210" aria-label="Zone map"></svg></div>
+<div id="labels"></div>
+<div id="hint" class="panel">Drag to look around · scroll or W/S to walk · ← → for the next wall</div>
+<nav id="bar" class="panel"><button id="play">Play tour</button><div id="stops"></div><span class="note">Concept artwork · layout, furniture and finishes indicative</span></nav>
+<div id="fade"><p id="fz"></p></div>
+<div id="load"><div><h2>AI Innovation Lab, Bangalore</h2><p id="lp">Loading artwork… 0%</p></div></div>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
+{
+const CAP = new URLSearchParams(location.search).has('capture');
+if (CAP) document.body.classList.add('cap');
+const V = (x,y,z)=>new THREE.Vector3(x,y,z);
+
+// ---------- renderer / scene (units: inches) ----------
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({canvas, antialias:true, preserveDrawingBuffer:CAP});
+renderer.setPixelRatio(CAP?1:Math.min(devicePixelRatio,2));
+renderer.toneMapping = THREE.NeutralToneMapping;
+renderer.toneMappingExposure = 1.0;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xdfe6ea);
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.55;
+const camera = new THREE.PerspectiveCamera(55, 1, 2, 4000);
+
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8f96, 1.15));
+const sun = new THREE.DirectionalLight(0xfff4e6, 1.35);
+sun.castShadow = true; sun.shadow.mapSize.set(4096,4096);
+Object.assign(sun.shadow.camera,{left:-650,right:650,top:650,bottom:-650,near:100,far:2000});
+sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.8; sun.shadow.radius = 4;
+scene.add(sun, sun.target);
+
+// ---------- loading ----------
+const manager = new THREE.LoadingManager();
+const lp = document.getElementById('lp');
+manager.onProgress = (u,l,t)=>{ lp.textContent = `Loading artwork… ${Math.round(l/t*100)}%`; };
+let readyRes; const ready = new Promise(r=>readyRes=r);
+manager.onLoad = ()=>{ readyRes(); const L=document.getElementById('load'); L.style.opacity=0; setTimeout(()=>L.remove(),900); };
+const tl = new THREE.TextureLoader(manager);
+// print files are 150 dpi with ~0.4in bleed on every side (119px over the trim): crop it off so the trim edge meets the wall edge
+function tex(n,W,H,bleed=true){ const t=tl.load(`tex/${n}.jpg`); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=renderer.capabilities.getMaxAnisotropy();
+  if(bleed){ const bx=59.5/(W*150+119), by=59.5/(H*150+119); t.repeat.set(1-2*bx,1-2*by); t.offset.set(bx,by); } return t; }
+
+// ---------- procedural textures ----------
+let seed=7; const rnd=()=>((seed=(seed*16807)%2147483647)/2147483647);
+function canvasTex(w,h,draw,srgb=true){ const c=document.createElement('canvas'); c.width=w;c.height=h; draw(c.getContext('2d'),w,h); const t=new THREE.CanvasTexture(c); if(srgb)t.colorSpace=THREE.SRGBColorSpace; t.wrapS=t.wrapT=THREE.RepeatWrapping; t.anisotropy=8; return t; }
+function noise(g,w,h,a,n){ const A=`rgba(0,0,0,${a})`,B=`rgba(255,255,255,${a})`; g.fillStyle=A; for(let i=0;i<n;i++){ if(i===n>>1)g.fillStyle=B; g.fillRect(rnd()*w,rnd()*h,2,2);} }
+const flat=(c,a=.1,n=30000)=>canvasTex(512,512,(g,w,h)=>{ g.fillStyle=c; g.fillRect(0,0,w,h); noise(g,w,h,a,n); });
+const greyCarpet=flat('#86878a',.12); greyCarpet.repeat.set(12,12);
+const mint=flat('#9cc3b5',.1); mint.repeat.set(3,3);
+const redCarpet=flat('#8a3a3d',.12); redCarpet.repeat.set(5,5);
+const vestCarpet=flat('#6f7073',.12); vestCarpet.repeat.set(4,4);
+const tiles = canvasTex(512,512,(g,w,h)=>{ g.fillStyle='#ecebe7'; g.fillRect(0,0,w,h); noise(g,w,h,.04,8000); g.strokeStyle='#c4c3bf'; g.lineWidth=3; for(let i=0;i<=4;i++){ g.beginPath(); g.moveTo(i*w/4,0); g.lineTo(i*w/4,h); g.stroke(); g.beginPath(); g.moveTo(0,i*h/4); g.lineTo(w,i*h/4); g.stroke(); } });
+const floorTile = canvasTex(512,512,(g,w,h)=>{ g.fillStyle='#e9e5dc'; g.fillRect(0,0,w,h); noise(g,w,h,.03,6000); g.strokeStyle='#cfc9bd'; g.lineWidth=2; g.strokeRect(1,1,w-2,h-2); });
+// light-oak vertical slats: 1 texture repeat = 12in
+const slats = canvasTex(256,64,(g,w,h)=>{ g.fillStyle='#caa57a'; g.fillRect(0,0,w,h); for(let i=0;i<8;i++){ const x=i*w/8; g.fillStyle=`hsl(${30+rnd()*6},${42+rnd()*8}%,${60+rnd()*8}%)`; g.fillRect(x+2,0,w/8-6,h); g.fillStyle='rgba(60,40,20,.55)'; g.fillRect(x+w/8-4,0,4,h); } });
+// triangle frosting (the existing site film): 10px per inch, dense band fading upward
+function frostTex(Win,Hin,b0=26,b1=80){ return canvasTex(Win*10,Hin*10,(g,w,h)=>{
+  g.clearRect(0,0,w,h); const s=2.6*10, th=s*.866;
+  for(let r=0;r*th<h+th;r++){ const yb=h-r*th, yIn=r*th/10; const a=yIn<b0?0:yIn<b0+3?(yIn-b0)/3:yIn<b1-22?1:yIn<b1?(b1-yIn)/22:0; if(a<=0) continue;
+    g.fillStyle=`rgba(246,248,248,${.82*a})`;
+    for(let c=-1;c*s/2<w+s;c++){ const x=c*s/2+(r%2?s/2:0), up=(c%2===0); const k=.2*s; g.beginPath();
+      if(up){ g.moveTo(x+k*.58,yb-k*.33); g.lineTo(x+s-k*.58,yb-k*.33); g.lineTo(x+s/2,yb-th+k*.66); }
+      else { g.moveTo(x+k*.58,yb-th+k*.33); g.lineTo(x+s-k*.58,yb-th+k*.33); g.lineTo(x+s/2,yb-k*.66); }
+      g.closePath(); g.fill(); } } }); }
+const trees = canvasTex(1024,512,(g,w,h)=>{
+  const sky=g.createLinearGradient(0,0,0,h); sky.addColorStop(0,'#eef3f2'); sky.addColorStop(1,'#cfe0d6'); g.fillStyle=sky; g.fillRect(0,0,w,h);
+  g.filter='blur(6px)'; for(let i=0;i<900;i++){ const y=h*.1+rnd()*h*.95, l=48+rnd()*30; g.fillStyle=`hsl(${90+rnd()*40},${16+rnd()*18}%,${l}%)`; g.beginPath(); g.arc(rnd()*w,y,8+rnd()*26,0,7); g.fill(); }
+});
+// white MDF louvre screen with diagonal slots (24 x 100in panel)
+const louvre = canvasTex(240,1000,(g,w,h)=>{ g.fillStyle='#fff'; g.fillRect(0,0,w,h); g.globalCompositeOperation='destination-out'; g.lineWidth=18; g.lineCap='butt';
+  for(let b=0;b<5;b++){ const y0=b*200, dir=b%2?1:-1; g.save(); g.beginPath(); g.rect(22,y0+18,w-44,180); g.clip(); for(let i=-12;i<16;i++){ g.beginPath(); g.moveTo(i*34,y0+(dir>0?0:200)); g.lineTo(i*34+200,y0+(dir>0?200:0)); g.stroke(); } g.restore(); } });
+
+// ---------- materials ----------
+const M = {
+  wall:new THREE.MeshStandardMaterial({color:0xecebe8,roughness:.9}),
+  grey:new THREE.MeshStandardMaterial({color:0x8b8c90,roughness:.9}),
+  midgrey:new THREE.MeshStandardMaterial({color:0xa3a6ab,roughness:.9}),
+  mauve:new THREE.MeshStandardMaterial({color:0xa99f9f,roughness:.9}),
+  black:new THREE.MeshStandardMaterial({color:0x1c1e21,roughness:.55}),
+  frame:new THREE.MeshStandardMaterial({color:0x1d1f22,roughness:.45,metalness:.3}),
+  steel:new THREE.MeshStandardMaterial({color:0xa8adb2,roughness:.35,metalness:.75}),
+  lift:new THREE.MeshStandardMaterial({color:0x5b5f64,roughness:.3,metalness:.8}),
+  desk:new THREE.MeshStandardMaterial({color:0xf2f1ee,roughness:.45}),
+  doorW:new THREE.MeshStandardMaterial({color:0xf4f3f0,roughness:.6}),
+  blue:new THREE.MeshStandardMaterial({color:0x8ea6b8,roughness:.9}),
+  orange:new THREE.MeshStandardMaterial({color:0xd0683a,roughness:.9}),
+  red:new THREE.MeshStandardMaterial({map:redCarpet,roughness:1}),
+  fabric:new THREE.MeshStandardMaterial({color:0xb9bcbe,roughness:1}),
+  oak:new THREE.MeshStandardMaterial({color:0xc8a27a,roughness:.8}),
+  dark:new THREE.MeshStandardMaterial({color:0x2a2c30,roughness:1,side:THREE.DoubleSide}),
+  screen:new THREE.MeshStandardMaterial({color:0x0b0c0e,roughness:.12,metalness:.4}),
+  glow:new THREE.MeshBasicMaterial({color:0xffffff}),
+  leaf:new THREE.MeshStandardMaterial({color:0x4f7a45,roughness:1}),
+  blind:new THREE.MeshStandardMaterial({color:0xd9dadb,roughness:.95}),
+  greyCarpet:new THREE.MeshStandardMaterial({map:greyCarpet,roughness:1}),
+  mint:new THREE.MeshStandardMaterial({map:mint,roughness:1}),
+  vest:new THREE.MeshStandardMaterial({map:vestCarpet,roughness:1}),
+  floorTile:new THREE.MeshStandardMaterial({map:floorTile,roughness:.25}),
+  tiles:new THREE.MeshStandardMaterial({map:tiles,roughness:.95,side:THREE.DoubleSide}),
+  ceilW:new THREE.MeshStandardMaterial({color:0xf1f1ef,roughness:.95,side:THREE.DoubleSide}),
+  slats:new THREE.MeshStandardMaterial({map:slats,roughness:.75}),
+  glass:new THREE.MeshStandardMaterial({color:0xc9dde4,roughness:.05,metalness:.1,transparent:true,opacity:.2,depthWrite:false,side:THREE.DoubleSide}),
+  trees:new THREE.MeshBasicMaterial({map:trees}),
+  louvre:new THREE.MeshStandardMaterial({map:louvre,alphaTest:.5,side:THREE.DoubleSide,roughness:.8}),
+};
+const artMat = t=>new THREE.MeshStandardMaterial({map:t,roughness:.62,emissive:0xffffff,emissiveMap:t,emissiveIntensity:.22});
+const frostMat = t=>new THREE.MeshStandardMaterial({map:t,transparent:true,depthWrite:false,roughness:.5,side:THREE.DoubleSide});
+
+// ---------- geometry helpers (all x values are local to the current zone, offset by OX) ----------
+let OX=0, XF=null, DH=90;                                               // DH: door / glass head height for wallRun
+function fin(g){ if(XF) g.applyMatrix4(XF); g.translate(OX,0,0); }
+const batch = {}, ceilBatch = {};
+function push(key,g){ g=g.index?g.toNonIndexed():g; (batch[key]??=[]).push(g); }
+function cpush(key,g){ g=g.index?g.toNonIndexed():g; (ceilBatch[key]??=[]).push(g); }
+function box(x0,x1,y0,y1,z0,z1,key,m,into=push){ const g=new THREE.BoxGeometry(Math.abs(x1-x0),Math.abs(y1-y0),Math.abs(z1-z0)); g.translate((x0+x1)/2,(y0+y1)/2,(z0+z1)/2); if(m)g.applyMatrix4(m); fin(g); into(key,g); }
+const cbox=(x0,x1,y0,y1,z0,z1,key)=>box(x0,x1,y0,y1,z0,z1,key,null,cpush);
+function cyl(x,y0,y1,z,r,key,m,seg=20,r2=r){ const g=new THREE.CylinderGeometry(r2,r,y1-y0,seg); g.translate(x,(y0+y1)/2,z); if(m)g.applyMatrix4(m); fin(g); push(key,g); }
+// place an object on a wall: right = viewer's right, normal = toward the viewer, origin = bottom-left (local x)
+function place(o,origin,right,normal,off=0){ const r=V(...right),n=V(...normal),p=V(...origin).addScaledVector(n,off); if(XF){ p.applyMatrix4(XF); r.transformDirection(XF); n.transformDirection(XF); }
+  o.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(r,V(0,1,0),n)); o.position.set(p.x+OX,p.y,p.z); return o; }
+function rectGeo(W,H,u0=0,u1=1,v0=0,v1=1){ const g=new THREE.PlaneGeometry(W,H); g.translate(W/2,H/2,0); const uv=g.attributes.uv; for(let i=0;i<uv.count;i++) uv.setXY(i,u0+(u1-u0)*uv.getX(i),v0+(v1-v0)*uv.getY(i)); return g; }
+const arts=[];
+function art(t,W,H,origin,right,normal){ const m=new THREE.Mesh(rectGeo(W,H),artMat(t)); m.receiveShadow=true; scene.add(place(m,origin,right,normal,.15)); arts.push(m); return m; }
+function plane(mat,W,H,origin,right,normal,off=0,uvScale=null,order=0){ const g=uvScale?rectGeo(W,H,0,W/uvScale[0],0,H/uvScale[1]):rectGeo(W,H); const m=new THREE.Mesh(g,mat); m.receiveShadow=true; if(order)m.renderOrder=order; scene.add(place(m,origin,right,normal,off)); return m; }
+function floorRect(x0,x1,z0,z1,mat,rep,y=0){ const g=new THREE.PlaneGeometry(x1-x0,z1-z0); if(rep){ const uv=g.attributes.uv; for(let i=0;i<uv.count;i++) uv.setXY(i,uv.getX(i)*(x1-x0)/rep,uv.getY(i)*(z1-z0)/rep); } const m=new THREE.Mesh(g,mat); m.rotation.x=-Math.PI/2; { const c=V((x0+x1)/2,y,(z0+z1)/2); if(XF) c.applyMatrix4(XF); m.position.set(c.x+OX,c.y,c.z); } m.receiveShadow=true; scene.add(m); return m; }
+// ceiling tiles with linear lights
+function tileCeil(x0,x1,z0,z1,y){ cbox(x0,x1,y,y+1,z0,z1,'tiles'); }
+function downlight(x,y,z,r=3){ cbox(x-r,x+r,y-.4,y,z-r,z+r,'glow'); }
+// glass pane with optional frosting, framed in black aluminium; origin = bottom-left
+function glassPane(W,H,origin,right,normal,frost){ plane(M.glass,W,H,origin,right,normal,0,null,1); if(frost) plane(frostMat(frost),W,H,origin,right,normal,.06,null,2); }
+// a wall segment as a box along a direction; a = start (x,z), d = unit direction, len, thickness toward -normal
+function seg(ax,az,dx,dz,len,y0,y1,t,key){ const nx=-dz,nz=dx; // left normal
+  const g=new THREE.BoxGeometry(len,y1-y0,t); g.translate(len/2,(y0+y1)/2,-t/2); g.applyMatrix4(new THREE.Matrix4().makeBasis(V(dx,0,dz),V(0,1,0),V(nx,0,nz))); g.translate(ax,0,az); fin(g); push(key,g); }
+function chair(x,z,rot){ const m=new THREE.Matrix4().makeRotationY(rot).setPosition(x,0,z);
+  for(let i=0;i<5;i++){ const a=i/5*Math.PI*2; const g=new THREE.BoxGeometry(12,1.2,1.6); g.translate(6,2.2,0); g.applyMatrix4(new THREE.Matrix4().makeRotationY(a)); g.applyMatrix4(m); fin(g); push('black',g); }
+  cyl(0,2,17,0,1,'steel',m,10); box(-9,9,17,19.5,-8.5,8.5,'black',m); box(-8.5,8.5,22,38,7.8,9.2,'black',m); box(-1,1,18,22,8,9,'black',m); }
+function table(x0,x1,z0,z1,h=29){ box(x0,x1,h-1.2,h,z0,z1,'desk'); for(const [x,z] of [[x0+3,z0+3],[x1-5,z0+3],[x0+3,z1-5],[x1-5,z1-5]]) box(x,x+2,0,h-1.2,z,z+2,'desk'); }
+function window_(x0,x1,z,sill,head,ceil){ // window in a wall at z, facing +z, trees beyond
+  plane(M.trees,x1-x0,head-sill,[x0,sill,z-90],[1,0,0],[0,0,1]);
+  plane(M.glass,x1-x0,head-sill,[x0,sill,z-2],[1,0,0],[0,0,1],0,null,1);
+  box(x0,x1,0,sill,z-6,z,'wall'); box(x0,x1,head,ceil,z-6,z,'wall'); box(x0,x1,sill-1,sill,z-2,z+5,'wall');
+  for(let x=x0;x<=x1+.1;x+=(x1-x0)/Math.max(1,Math.round((x1-x0)/40))) box(x-1,x+1,sill,head,z-3,z-1,'frame');
+  box(x0,x1,head-26,head,z+.5,z+1.5,'blind'); box(x0,x1,head,head+4,z,z+4,'midgrey'); }
+
+// ================= ZONES =================
+const ZX=[0,3000,3000,9000,12000];
+// zone 2 (meeting corridor + presentation) shares the collab floor: turned 90° so the corridor runs along the collab zone's left side
+const ZXF=[null,null,new THREE.Matrix4().makeRotationY(Math.PI/2).setPosition(202,0,0),null,null];
+const T={}; // textures
+const W={};
+// ---------- ZONE 0: Entrance (lift lobby + vestibule) ----------
+OX=ZX[0];
+{ // entrance (B37 video + the user's frames): the plain wall beside the lift (no art) faces the lobby. Behind it is a small
+  // carpeted vestibule, entered past that wall's right end. Back wall: entrance wall 1 (where the notice boards are), then the
+  // left lab door with its card-reader pier. Right side, at 90°: the frosted WiFi glass door, then the small entrance wall 2,
+  // then the corner.
+  const H=106, D=90;
+  T.w01=tex('w01',60,106); T.w02=tex('w02',36,106);
+  floorRect(-268,148,0,300,M.floorTile,24);
+  // lobby face: two lifts, then the plain wall (free end at x=0) – left empty, as on site
+  box(-268,-60,0,H,-8,0,'wall'); box(-268,-60,0,4,0,.6,'black');
+  for(const x of [-220,-130]){ box(x-30,x+30,0,90,0,.8,'lift'); box(x-.4,x+.4,0,90,.8,1.2,'black'); box(x-34,x+34,90,94,0,1.6,'steel'); box(x-34,x-30,0,90,0,1.6,'steel'); box(x+30,x+34,0,90,0,1.6,'steel'); }
+  box(-60,0,0,H,-6,0,'wall'); box(-60,0,0,4,0,.6,'black'); box(-56,0,0,4,-6.6,-6,'black');
+  // lobby wall right of the opening (x 40..148); its back is the vestibule's front-right corner
+  box(40,148,0,H,-6,0,'wall'); box(40,148,0,4,0,.6,'black'); box(40,56,0,4,-6.6,-6,'black');
+  // vestibule
+  floorRect(-56,56,-D,-6,M.greyCarpet,1,.02); floorRect(0,40,-6,0,M.greyCarpet,1,.02);
+  box(-62,-56,0,H,-D,-6,'wall'); box(-56,-55.4,0,4,-D,-6,'black');                 // left side wall
+  wallRun(-56,-D,1,0,[['w01',60,106,0],['gdoor',44],['wall',8]],H);                 // back wall: wall 1, left door, pier
+  wallRun(56,-D,0,1,[['gdoor',44],['w02',36,106,0],['wall',4]],H);                 // right side: WiFi glass door, wall 2, corner
+  downlight(-20,H,-48); downlight(30,H,-48);
+  // lab beyond both doors
+  floorRect(-268,148,-200,-D,M.greyCarpet,1,-.05); floorRect(56,148,-D,-6,M.greyCarpet,1,-.05); floorRect(-268,-62,-D,-8,M.greyCarpet,1,-.05);
+  box(-268,-260,0,H,-200,-8,'midgrey');
+  // lobby envelope
+  box(-276,-268,0,H,-8,300,'wall'); box(148,156,0,H,-208,300,'grey'); box(-276,156,0,H,300,308,'midgrey'); box(-276,156,0,H,-208,-200,'midgrey');
+  cbox(-276,156,H,H+1,-208,308,'ceilW');
+  { const ring=new THREE.Mesh(new THREE.RingGeometry(42,52,64),M.glow); ring.rotation.x=Math.PI/2; ring.position.set(OX-100,H-.5,150); scene.add(ring); }
+  for(const [x,z] of [[-220,230],[40,230],[70,60],[-30,60],[-120,-150],[100,-150]]) downlight(x,H,z);
+}
+
+// ---------- ZONE 1: Collab zone (two U-shaped halves: a semicircle of 8 panels + straight sides back to a central screen) + glass room ----------
+// floor plan: each half is a semicircle with straight side walls (openings in them) running back to the media screen in the middle,
+// so from the screen you can see the whole curve of artwork.
+OX=ZX[1];
+{ const R=84, E=84, n=8, step=2*Math.asin(14/R), ap=R*Math.cos(step/2), PH=108, A0=(Math.PI-n*step)/2;
+  floorRect(-128,340,-248,380,M.greyCarpet,1);
+  for(const s of [-1,1]){ const d=new THREE.Mesh(new THREE.CircleGeometry(R+.5,96,s<0?0:Math.PI,Math.PI),M.mint); d.rotation.x=-Math.PI/2; d.position.set(OX,.2,s*E); d.receiveShadow=true; scene.add(d); }
+  floorRect(-R-.5,R+.5,-E,E,M.mint,2*R,.2);
+  T.p1=[...'abcdefgh'].map(c=>tex('w04'+c,23,54)); T.p2=[...'abcdefgh'].map(c=>tex('w05'+c,23,54));
+  const sl=M.slats, sd=M.dark;
+  // one facet of the curved wall at angle th around the centre (0,cz); art optional
+  function facet(th,cz,w,tx){ const c=Math.cos(th), s=Math.sin(th), a=R*Math.cos(Math.asin(Math.min(.99,(w/2+2.5)/R)));
+    const right=[-s,0,c], inN=[-c,0,-s], h=w/2;
+    const m=new THREE.Matrix4().makeBasis(V(...right),V(0,1,0),V(...inN)).setPosition(a*c,0,a*s+cz);
+    box(-h,h,0,PH,-4,0,'oak',m);
+    const org=[a*c+h*s,0,a*s-h*c+cz];
+    if(tx){ plane(sl,w,41,org,right,inN,.1,[12,41]); art(tx,w,54,[org[0],41,org[2]],right,inN); plane(sd,w,PH-95,[org[0],95,org[2]],right,inN,.1); }
+    else plane(sl,w,PH,org,right,inN,.1,[12,PH]);
+    const oc=[(a+4)*c-h*s,0,(a+4)*s+h*c+cz]; plane(sl,w,PH,oc,[s,0,-c],[c,0,s],.1,[12,PH]);
+    for(const e of [-h,h]){ const mm=m.clone().multiply(new THREE.Matrix4().makeTranslation(e,0,0)); box(-.8,.8,0,PH,-4.4,.4,'frame',mm); } }
+  const halves=[{t0:Math.PI+A0, cz:-E, tex:T.p1},{t0:A0, cz:E, tex:T.p2}];
+  for(const hf of halves){
+    for(let k=0;k<n;k++) facet(hf.t0+(k+.5)*step,hf.cz,23,hf.tex[k]);
+    // glass slots between the art panels
+    for(let k=0;k<n-1;k++){ const tb=hf.t0+(k+1)*step, cb=Math.cos(tb), sb=Math.sin(tb), gw=2*(ap-2)*Math.tan(step/2)-23+1.2;
+      const gm=new THREE.Mesh(new THREE.PlaneGeometry(gw,PH-2),M.glass); gm.position.set(OX+(ap-2)/Math.cos(step/2)*cb*.995,PH/2,(ap-2)/Math.cos(step/2)*sb*.995+hf.cz); gm.lookAt(OX,PH/2,hf.cz); gm.renderOrder=1; scene.add(gm);
+      const gf=new THREE.Mesh(new THREE.PlaneGeometry(gw,PH-2),frostMat(frostTex(6,108,30,100))); gf.position.copy(gm.position); gf.quaternion.copy(gm.quaternion); gf.translateZ(.05); gf.renderOrder=2; scene.add(gf); }
+    // plain slatted fillers closing the curve down to the straight sides
+    const fa=A0/2, fw=2*R*Math.sin(A0/2)-1;
+    facet(hf.t0-fa,hf.cz,fw,null); facet(hf.t0+n*step+fa,hf.cz,fw,null);
+  }
+  // straight side walls (slatted both faces) with an opening in each, near the central screen
+  for(const sx of [-1,1]) for(const sz of [-1,1]){ const z0=sz*E, z1=sz*50, zl=Math.min(z0,z1), zh=Math.max(z0,z1), xi=sx*R, xo=sx*(R+4);
+    box(Math.min(xi,xo),Math.max(xi,xo),0,PH,zl,zh,'oak');
+    if(sx>0){ plane(sl,zh-zl,PH,[xi,0,zl],[0,0,1],[-1,0,0],.1,[12,PH]); plane(sl,zh-zl,PH,[xo,0,zh],[0,0,-1],[1,0,0],.1,[12,PH]); }
+    else    { plane(sl,zh-zl,PH,[xi,0,zh],[0,0,-1],[1,0,0],.1,[12,PH]); plane(sl,zh-zl,PH,[xo,0,zl],[0,0,1],[-1,0,0],.1,[12,PH]); }
+    box(Math.min(xi,xo)-.4,Math.max(xi,xo)+.4,0,PH,z1-.8,z1+.8,'frame'); }
+  // central media screen between the halves
+  box(-R,R,0,PH,-3,3,'mauve'); box(-R+4,R-4,0,4,-3.4,3.4,'black');
+  for(const s of [-1,1]){ box(-30,30,40,74,s*3,s*4.2,'black'); }
+  // dark ceiling over the pod, ring light in each half, white bulkhead up to the main ceiling
+  box(-R-4,R+4,PH,PH+.5,-E,E,'dark');
+  for(const s of [-1,1]){ const top=new THREE.Mesh(new THREE.CircleGeometry(R+4,96,s<0?Math.PI:0,Math.PI),M.dark); top.rotation.x=Math.PI/2; top.position.set(OX,PH,s*E); scene.add(top);
+    const ring=new THREE.Mesh(new THREE.RingGeometry(24,30,64),M.glow); ring.rotation.x=Math.PI/2; ring.position.set(OX,PH-.6,s*(E+20)); scene.add(ring);
+    const rim=new THREE.Mesh(new THREE.RingGeometry(30,33,64),M.ceilW); rim.rotation.x=Math.PI/2; rim.position.set(OX,PH-.5,s*(E+20)); scene.add(rim);
+    const bh=new THREE.Mesh(new THREE.CylinderGeometry(R+4.5,R+4.5,10,96,1,true,s<0?Math.PI/2:-Math.PI/2,Math.PI),M.ceilW); bh.position.set(OX,PH+5,s*E); scene.add(bh);
+    for(const [x,z] of [[-50,s*40],[50,s*40],[0,s*20]]) downlight(x,PH,z,2); }
+  box(-R-5,-R-4,PH,PH+10,-E,E,'ceilW'); box(R+4,R+5,PH,PH+10,-E,E,'ceilW');
+  tileCeil(-200,340,-248,380,118);
+  for(let z=-220;z<380;z+=96) for(let x=-230;x<330;x+=120) if(!(Math.abs(x+24)<R+40&&Math.abs(z)<E+R+30)) cbox(x,x+48,117.6,118,z,z+5,'glow');
+  // glass meeting room beside the pod: front pane 1 carries the frosting artwork (45 x 95)
+  { const x0=130,x1=260,z0=40,z1=160,GH=108;
+    box(x0,x1,0,GH,z0-6,z0,'midgrey'); box(x1,x1+6,0,GH,z0-6,z1,'midgrey');
+    cbox(x0-2,x1+6,GH,GH+1,z0-6,z1+2,'ceilW'); box(x0-2,x1+6,GH,118,z1-2,z1+2,'ceilW');
+    floorRect(x0,x1,z0,z1,M.greyCarpet,1,.15);
+    const fz=z1;
+    box(x0,x0+3,0,GH,fz-1.5,fz+1.5,'frame'); box(x0,x1,0,2.5,fz-1.5,fz+1.5,'frame'); box(x0,x1,95,97.5,fz-1.5,fz+1.5,'frame'); box(x0,x1,GH-2,GH,fz-1.5,fz+1.5,'frame');
+    T.w03=tex('w03',45,95); W.w03=art(T.w03,45,95,[x0+3,0,fz],[1,0,0],[0,0,1]); W.w03.position.z-=.05;
+    plane(M.glass,45,95,[x0+3,0,fz-.3],[1,0,0],[0,0,1],0,null,1);
+    box(x0+48,x0+50,0,GH,fz-1.5,fz+1.5,'frame');
+    glassPane(38,95,[x0+50,0,fz],[1,0,0],[0,0,1],frostTex(38,95,22,80));
+    box(x0+88,x0+90,0,GH,fz-1.5,fz+1.5,'frame');
+    glassPane(40,95,[x0+90,0,fz],[1,0,0],[0,0,1],frostTex(40,95,22,80)); box(x0+124,x0+126,38,48,fz,fz+2,'steel'); box(x1-2,x1,0,GH,fz-1.5,fz+1.5,'frame');
+    glassPane(x1-x0,GH-97.5,[x0,97.5,fz],[1,0,0],[0,0,1],null);
+    glassPane(z1-z0,GH,[x0,0,z0],[0,0,1],[-1,0,0],frostTex(120,108,22,80)); box(x0-1.5,x0+1.5,0,2.5,z0,z1,'frame'); box(x0-1.5,x0+1.5,GH-2,GH,z0,z1,'frame');
+  }
+  // zone envelope
+  box(-128,348,0,118,-254,-248,'wall'); box(-206,348,0,118,380,388,'wall'); box(340,348,0,118,-248,380,'wall');
+  // the corridor along the collab zone's left side (site photo): open to the collab floor (no glass), white wall on its left;
+  // the meeting rooms follow on that wall a short way from the pod (zone 2 continues it south of z=0)
+  floorRect(-200,-128,0,380,M.greyCarpet,1); cbox(-206,-128,108,109,0,388,'ceilW');
+  box(-206,-200,0,118,0,388,'wall'); box(-200,-199.4,0,4,0,380,'black');
+  box(-128,-122,0,118,-261,-248,'wall');
+  for(let z=40;z<380;z+=80) downlight(-164,108,z);
+}
+
+// a run of wall pieces along direction d from (x,z); the viewer is on the left-hand normal side n = (-dz, dx).
+// items: ['wall',w] ['door',w] solid grey · ['wdoor',w] solid white · ['bdoor',w] dark glass · ['gdoor',w] frosted glass door · ['glass',w] frosted pane · [artKey,w,artH,artY0]
+function wallRun(x,z,dx,dz,items,H,behind=0){
+  const nx=-dz,nz=dx, m=new THREE.Matrix4().makeBasis(V(dx,0,dz),V(0,1,0),V(nx,0,nz)).setPosition(x,0,z);
+  const P=(u,y,v)=>[x+u*dx+v*nx,y,z+u*dz+v*nz], R=[dx,0,dz], N=[nx,0,nz];
+  let u=0; const at={};
+  for(const [k,w,ah,ay] of items){ const u0=u,u1=u+w; at[k]=at[k]??u0;
+    if(k==='wall'||T[k]){ box(u0,u1,0,H,-6,0,'wall',m); if(!(T[k]&&ay===0)) box(u0,u1,0,4,0,.6,'black',m);
+      if(T[k]) W[k]=art(T[k],w,ah??H,P(u0,ay??0,0),R,N); }
+    else { const D=DH; box(u0,u1,D,H,-6,0,'wall',m); box(u0,u0+2,0,D,-6,1,'frame',m); box(u1-2,u1,0,D,-6,1,'frame',m); box(u0,u1,D-2,D,-6,1,'frame',m);
+      if(k==='glass'){ box(u0,u1,0,2.5,-4,0,'frame',m); glassPane(w-4,D-4.5,P(u0+2,2.5,-2.5),R,N,frostTex(Math.round(w-4),Math.round(D-4),24,78)); }
+      else if(k==='gdoor'){ box(u0+2,u0+4.5,0,D-2,-4,-1,'frame',m); box(u1-4.5,u1-2,0,D-2,-4,-1,'frame',m); glassPane(w-9,D-4,P(u0+4.5,1,-2.5),R,N,frostTex(Math.round(w-9),Math.round(D-4),24,78)); box(u1-8,u1-6.5,38,46,-1,1,'steel',m); }
+      else { const mat=k==='door'?'midgrey':k==='wdoor'?'doorW':'black'; box(u0+2,u1-2,0,D-2,-4,-2,mat,m); box(u1-9,u1-4,40,41.4,-2,1.5,'steel',m);
+        if(k==='door') box(u0+12,u0+24,62,65,-2,-1.4,'steel',m); } }
+    u=u1; }
+  if(behind){ box(0,u,0,H,-behind-6,-behind,'wall',m); const a=P(0,0,0), b=P(u,0,-behind-6);
+    const x0=Math.min(a[0],b[0]),x1=Math.max(a[0],b[0]),z0=Math.min(a[2],b[2]),z1=Math.max(a[2],b[2]);
+    floorRect(x0,x1,z0,z1,M.greyCarpet,1,-.05); cbox(x0,x1,H,H+1,z0,z1,'ceilW'); }
+  return at; }
+// window wall facing -x at x, from z0 down to z1 (z0 > z1)
+function windowX(x,z0,z1,sill,head,H){ const w=z0-z1;
+  plane(M.trees,w,head-sill,[x+90,sill,z0],[0,0,-1],[-1,0,0]); plane(M.glass,w,head-sill,[x+2,sill,z0],[0,0,-1],[-1,0,0],0,null,1);
+  box(x,x+6,0,sill,z1,z0,'wall'); box(x,x+6,head,H,z1,z0,'wall'); box(x-5,x+2,sill-1,sill,z1,z0,'wall');
+  for(let k=0;k<=Math.round(w/40);k++){ const zz=z0-k*w/Math.round(w/40); box(x+1,x+3,sill,head,zz-1,zz+1,'frame'); }
+  box(x-1.5,x-.5,head-26,head,z1,z0,'blind'); }
+
+// ---------- ZONE 2: Meeting rooms 1–3 + presentation zone ----------
+// One corridor (z -402..-330, running +x to a window): meeting room walls 1, 2 and 3 follow each other on the rooms' side
+// (left walking east); the presentation zone sits across the corridor behind the jaali partition. Distances tightened.
+OX=ZX[2]; XF=ZXF[2];
+{ const H=108, PH=114, XE=700;
+  T.w13=tex('w13',31,108); T.w14=tex('w14',38,108); T.w15=tex('w15',18,108); T.w06=tex('w06',170,114);
+  floorRect(0,XE,-402,-330,M.greyCarpet,1);
+  // wall 1 between a solid grey door and a white door (site photo), then rooms
+  wallRun(0,-402,1,0,[['wall',20],['door',36],['w13',31],['wdoor',36],['wall',18],['bdoor',40],['wall',24],['glass',35]],H,62);
+  // open passage with white floor tiles (to restrooms / fire exit) left of wall 2, as in the Excel photo
+  floorRect(240,300,-566,-402,M.floorTile,24,.03); cbox(234,306,H,H+1,-572,-402,'ceilW');
+  box(234,240,0,H,-572,-402,'wall'); box(300,306,0,H,-572,-402,'wall'); box(240,300,0,H,-572,-566,'wall');
+  box(254,290,0,88,-566,-565,'doorW'); box(282,287,40,41.4,-565,-563.5,'steel');
+  box(240,240.5,0,4,-566,-402,'black'); box(299.5,300,0,4,-566,-402,'black');
+  downlight(270,H,-440); downlight(270,H,-520);
+  // wall 2 flush on the corridor, black-framed frosted glass door to its right
+  wallRun(300,-402,1,0,[['w14',38],['gdoor',40],['wall',6]],H,140);
+  // a few more rooms, then wall 3 between two frosted glass doors
+  wallRun(384,-402,1,0,[['wall',12],['bdoor',40],['wall',18],['glass',80],['gdoor',40],['w15',18],['gdoor',40],['wall',68]],H,140);
+  // south side: wall, jaali partition (presentation zone), walkway gap, wall
+  box(620,XE,0,H,-330,-324,'wall'); box(620,XE,0,4,-330.6,-330,'black');
+  for(let x=261;x<=556;x+=26){ plane(M.louvre,24,100,[x,4,-327],[1,0,0],[0,0,1]); box(x,x+24,0,4,-328,-326,'midgrey'); box(x+11,x+13,104,H,-328,-326,'steel'); }
+  box(260,620,H-.5,H,-330,-324,'ceilW',null,cpush);
+  windowX(XE,-330,-402,30,100,H);
+  cbox(-6,XE,H,H+1,-402,-330,'ceilW'); cbox(0,XE,H-.6,H,-352,-334,'midgrey');
+  for(let x=40;x<XE;x+=80) downlight(x,H,-370);
+  // presentation zone: x 260..620, z -324..-93; the 170" wall is its west wall (louvres on its right, blue wall on its left)
+  floorRect(260,620,-324,-93,M.greyCarpet,1);
+  tileCeil(254,626,-324,-93,PH); for(const x of [340,460,560]) cbox(x,x+4,PH-.4,PH,-300,-120,'glow');
+  box(254,260,0,PH,-324,-154,'wall'); W.w06=art(T.w06,170,114,[260,0,-154],[0,0,-1],[1,0,0]);
+  box(260,260.5,0,4,-324,-154,'black');
+  box(254,260,0,PH,-154,-142,'blue'); box(254,260,92,PH,-142,-106,'blue'); box(254,260,0,PH,-106,-93,'blue');
+  box(254,626,0,PH,-99,-93,'wall'); box(620,626,0,PH,-324,-99,'wall');
+  // linear pendant + long bench desk running out from the wall
+  box(284,288,96,98,-310,-168,'black'); box(284.5,287.5,95.6,96,-309,-169,'glow'); box(285,287,98,PH,-290,-288,'black'); box(285,287,98,PH,-190,-188,'black');
+  table(278,480,-264,-210); box(280,478,29,44,-237.4,-236.6,'midgrey');
+  for(const x of [330,390,450]){ chair(x,-278,Math.PI); chair(x,-196,0); }
+}
+
+XF=null;
+// ---------- ZONE 3: Open office, window side (side walls 2 + 3 at the stepped corner, pillars P1–P3) ----------
+// from the Excel photos: wall 3 (89") is the first stretch of the east window wall (x=0), outside corner on its left,
+// window continuing on its right, soffit above. Wall 2 (56") is the north face of the corner pier, full height to the
+// ceiling, with the next window wall set back on its left. P1 sits at the south-east corner; P2, P3 follow west (spacing tightened).
+OX=ZX[3];
+{ const H=114, SH=110, ZC=199, ZN=175;                                   // ZC: outside corner, ZN: set-back window line
+  floorRect(0,420,0,400,M.greyCarpet,1); floorRect(-200,0,ZN,400,M.greyCarpet,1);
+  tileCeil(0,420,0,400,H); tileCeil(-200,0,ZN,400,SH); cbox(-1,0,SH,H,ZC,400,'ceilW');
+  for(let z=150;z<390;z+=110) for(let x=-140;x<400;x+=150) cbox(x,x+72,(x<0?SH:H)-.4,x<0?SH:H,z,z+4,'glow');
+  T.w07a=tex('w07a',56,110); T.w07b=tex('w07b',89,110);
+  cbox(30,420,SH,H,0,30,'ceilW');                                           // soffit along the south window wall
+  box(-6,0,0,SH,ZC-89,ZC,'wall'); box(-56,0,0,SH,ZN,ZC,'wall');            // wall 3 substrate + corner pier
+  W.w07b=art(T.w07b,89,110,[0,0,ZC],[0,0,-1],[1,0,0]);
+  W.w07a=art(T.w07a,56,110,[-56,0,ZC],[1,0,0],[0,0,1]);
+  cbox(0,30,SH,H,0,ZC,'ceilW');                                             // soffit along the east window wall, over wall 3
+  box(0,.5,0,4,0,ZC,'black'); box(-56,0,0,4,ZC,ZC+.5,'black');
+  window_(-200,-56,ZN,30,106,SH); box(-62,-56,0,SH,ZN-6,ZN,'wall');
+  // east window wall below wall 3 (faces +x), down to the south-east corner
+  { const z0=ZC-89, z1=0, sill=30, head=SH;
+    plane(M.trees,z0-z1,head-sill,[-90,sill,z0],[0,0,-1],[1,0,0]); plane(M.glass,z0-z1,head-sill,[-2,sill,z0],[0,0,-1],[1,0,0],0,null,1);
+    box(-6,0,0,sill,z1,z0,'wall'); box(-6,0,head,SH,z1,z0,'wall'); box(-2,5,sill-1,sill,z1,z0,'wall');
+    for(let k=0;k<=3;k++){ const zz=z0-k*(z0-z1)/3; box(-3,-1,sill,head,zz-1,zz+1,'frame'); }
+    box(.5,1.5,head-26,head,z1,z0,'blind'); }
+  box(-206,-200,0,H,ZN,406,'wall');
+  // south window wall with the pillars: P1 at the corner, P2 and P3 further west
+  const pil=[['w08',48,0],['w09',48,160],['w10',32,300]];
+  window_(48,160,0,30,SH,H); window_(208,300,0,30,SH,H); window_(332,420,0,30,SH,H);
+  for(const [k,w,x] of pil){ T[k]=tex(k,w,80); box(x,x+w,0,H,-6,0,'wall'); W[k]=art(T[k],w,80,[x,30,0],[1,0,0],[0,0,1]); box(x,x+w,29,30,0,5,'wall'); box(x,x+w,0,4,0,.5,'black'); }
+  // workstation rows running up to the windows, as in the site photos (leave the pillar faces clear)
+  for(const [x0,x1] of [[58,150],[216,292],[340,412]]){ table(x0,x1,6,66); box(x0+2,x1-2,29,44,35.6,36.4,'midgrey');
+    for(let x=x0+18;x<x1-10;x+=30){ chair(x,82,0); } }
+  box(420,426,0,H,-6,406,'wall'); box(-206,426,0,H,400,406,'wall');
+}
+
+// ---------- ZONE 4: Lounge corridor (meeting room wall 4, wall outside lounge) + lounge ----------
+OX=ZX[4];
+{ const H=108, HC=80;                                                     // HC: corridor ceiling dropped to the 80" door head, so walls 11 + 16 run floor to ceiling with no band above
+  T.w16=tex('w16',24,108); { const t=T.w16, k=80/108; t.offset.y+=t.repeat.y*(1-k)/2; t.repeat.y*=k; }   // shown at the measured 24 x 80 (centre crop)
+  T.w11a=tex('w11',144,80); T.w11b=tex('w11b',144,80,false); T.w11=T.w11b;
+  floorRect(-200,140,-560,-76,M.greyCarpet,1);
+  tileCeil(-200,140,-560,-76,H);
+  for(let z=-110;z>-540;z-=96) for(let x=-170;x<0;x+=120) cbox(x,x+48,H-.4,H,z,z+4,'glow');
+  for(let z=-100;z>-540;z-=80) downlight(36,HC,z);
+  cbox(0,72,HC,HC+1,-560,-76,'ceilW'); cbox(-2,0,HC,H,-560,-76,'midgrey');   // lower corridor ceiling, bulkhead edge to the office
+  // corridor C: x 0..72 running -z; glass rooms and doors on the right (x=72, facing -x) – as the site photo of wall 4
+  DH=80; wallRun(72,-560,0,1,[['w11',144,80,0],['gdoor',36],['wall',18],['gdoor',36],['wall',24],['glass',60],['w16',24,80,0],['gdoor',40],['wall',42],['gdoor',40],['wall',20]],HC,150); DH=90;
+  // left side: open office edge – low workstation screens, then open floor towards the lounge
+  for(const z of [-90,-300]){ table(-185,-125,z-50,z); }
+  box(-206,-200,0,H,-560,-76,'wall'); box(-206,146,0,H,-76,-70,'wall');
+  // lounge (war zone): red carpet, beyond the corridor end; back wall = Lounge wall 2 above an oak slat dado
+  const L0=-560, L1=-760;
+  floorRect(-60,200,L1,L0,M.red,1,.12);
+  box(-66,0,0,H,L0-6,L0,'wall'); box(72,206,0,H,L0-6,L0,'wall'); box(44,72,0,H,L0-6,L0,'wall'); box(4,44,80,H,L0-6,L0,'wall'); box(0,4,0,H,L0-6,L0,'wall'); box(4,5.5,0,80,L0-6,L0+.5,'frame'); box(42.5,44,0,80,L0-6,L0+.5,'frame'); box(4,44,78.5,80,L0-6,L0+.5,'frame'); box(-206,-66,0,H,L0-6,L0,'wall');
+  box(-66,-60,0,H,L1,L0,'wall');
+  box(-66,136.5,0,H,L1-6,L1,'wall'); box(200,206,0,H,L1-6,L1,'wall');
+  plane(M.slats,133,30,[3.5,0,L1],[1,0,0],[0,0,1],.1,[12,30]); box(3.5,136.5,29.5,31,L1,L1+1.2,'oak');
+  box(-60,3.5,0,H,L1,L1+10,'grey'); box(3.5,4,0,H,L1,L1+10,'black');
+  box(136.5,138.5,0,H,L1-2,L1+2,'frame'); box(198,200,0,H,L1-2,L1+2,'frame'); box(136.5,200,94,96,L1-2,L1+2,'frame'); plane(M.glass,61.5,94,[138.5,0,L1],[1,0,0],[0,0,1],0,null,1);
+  box(136.5,200,0,H,L1-126,L1-120,'wall'); floorRect(136.5,200,L1-120,L1,M.greyCarpet,1); cbox(136.5,200,H,H+1,L1-126,L1,'ceilW');
+  T.w12=tex('w12',133,78); W.w12=art(T.w12,133,78,[3.5,30,L1],[1,0,0],[0,0,1]);
+  
+  windowX(200,L0-20,L1+20,30,96,H); box(200,206,0,H,L1,L1+20,'wall'); box(200,206,0,H,L0-20,L0,'wall');
+  cbox(-66,206,H,H+1,L1-6,L0,'ceilW'); downlight(20,H,-650); downlight(120,H,-650);
+  { box(16,124,0,16,L1+14,L1+46,'fabric'); box(16,124,16,32,L1+14,L1+24,'fabric'); box(16,26,16,24,L1+14,L1+46,'fabric'); box(114,124,16,24,L1+14,L1+46,'fabric'); for(const x of [18,53,88]) box(x,x+34,16,19,L1+24,L1+44,'fabric'); }
+}
+OX=0;
+
+// ---------- build batches ----------
+const statics=[];
+for(const [k,gs] of Object.entries(batch)){ const m=new THREE.Mesh(mergeGeometries(gs),M[k]); m.castShadow=k!=='glow'; m.receiveShadow=true; scene.add(m); statics.push(m); }
+for(const [k,gs] of Object.entries(ceilBatch)){ const g=mergeGeometries(gs); if(k==='tiles'){ const p=g.attributes.position,uv=g.attributes.uv; for(let i=0;i<p.count;i++) uv.setXY(i,p.getX(i)/96,p.getZ(i)/96); } const m=new THREE.Mesh(g,M[k]); m.receiveShadow=true; scene.add(m); }
+
+// ================= TOUR =================
+const ZONES=[
+ {name:'Entrance',  c:V(-40,0,60),  entry:{pos:V(-40,62,260),tgt:V(15,56,0)}},
+ {name:'Collab zone',c:V(0,0,-160),   entry:{pos:V(0,60,330),tgt:V(0,56,0)}},
+ {name:'Meeting rooms + presentation',c:V(160,0,-202),entry:{pos:V(12,60,-366),tgt:V(200,56,-392)}},
+ {name:'Open office – window side',c:V(150,0,180), entry:{pos:V(230,62,370),tgt:V(40,56,180)}},
+ {name:'Lounge corridor',c:V(-60,0,-300), entry:{pos:V(-60,60,-100),tgt:V(72,56,-230)}},
+];
+const STOPS=[
+ {z:0,id:'entrance-left',chip:'Entrance – left',n:'Wall 1',t:'Entrance wall',q:'Infosys–ServiceNow AI Innovation Lab',s:'60" W × 106" H',w:'Entrance vestibule, left of the lab door (where the notice boards are)',pos:V(-26,55,-9),tgt:V(-26,53,-90),label:V(-26,92,-89),hfov:54,via:[V(20,58,40),V(18,58,-30)],noBack:true},
+ {z:0,id:'entrance-right',chip:'Entrance – right',n:'Wall 2',t:'Entrance wall',q:'Design elements – data tower',s:'36" W × 106" H',w:'Entrance vestibule, the small wall right of the WiFi glass door',pos:V(-44,55,-28),tgt:V(56,53,-28),label:V(55,92,-28),hfov:46},
+ {z:1,id:'collab-1',chip:'Collab zone 1',n:'Wall 4 a–h',t:'Collab zone – semicircle 1',q:'Design elements – waterfront pathway',s:'8 panels, each 23" W × 54" H, above the wood slats',w:'Inside the collab pod, first half – seen from the central screen',pos:V(0,57,-12),tgt:V(0,62,-150),label:V(0,100,-163),hfov:50,noBack:true,via:[V(-112,58,250),V(-112,58,-28),V(-60,58,-28)]},
+ {z:1,id:'collab-2',chip:'Collab zone 2',n:'Wall 5 a–h',t:'Collab zone – semicircle 2',q:'Design elements – connected city',s:'8 panels, each 23" W × 54" H, above the wood slats',w:'Inside the collab pod, second half – seen from the central screen',pos:V(0,57,12),tgt:V(0,62,150),label:V(0,100,163),hfov:50,noBack:true,via:[V(60,58,-28),V(112,58,-28),V(112,58,28),V(60,58,28)]},
+ {z:1,id:'glass',chip:'Glass frosting',n:'Wall 3',t:'Glass frosting',q:'The future isn’t automated. It’s cognitive.',s:'45" W × 95" H on the glass',w:'Front pane of the glass meeting room beside the collab pod',pos:V(162,58,300),tgt:V(170,52,160),label:V(156,80,161),via:[V(60,58,28),V(108,58,28),V(104,58,215)],link:{'meeting-1':[V(-150,58,180),V(-120,58,290),V(40,58,340)]}},
+ {z:2,id:'meeting-1',chip:'Meeting room 1',n:'Wall 13',t:'Meeting room wall 1',q:'The Next Era of Work',s:'31" W × 108" H',w:'First wall in the meeting-room corridor, which runs open along the left side of the collab zone',pos:V(-30,60,-334),tgt:V(71,52,-402),label:V(71,80,-401),hfov:46,link:{'glass':[V(-340,58,-162),V(-290,58,-322),V(-180,58,-352)]}},
+ {z:2,id:'meeting-2',chip:'Meeting room 2',n:'Wall 14',t:'Meeting room wall 2',q:'Imagine. Engineer. Scale.',s:'38" W × 108" H',w:'Same corridor, between the tiled passage and a frosted glass door',pos:V(430,60,-340),tgt:V(316,52,-402),label:V(319,80,-401),hfov:42},
+ {z:2,id:'meeting-3',chip:'Meeting room 3',n:'Wall 15',t:'Meeting room wall 3',q:'Design elements',s:'18" W × 108" H',w:'Further along the same corridor, between two frosted glass doors',pos:V(650,60,-340),tgt:V(583,54,-402),label:V(583,80,-401),hfov:46},
+ {z:2,id:'presentation',chip:'Presentation zone',n:'Wall 6',t:'Presentation zone wall',q:'When Service Becomes Experience',s:'170" W × 114" H, floor to ceiling',w:'Across the corridor behind the jaali partition, the end wall of the bench desk',pos:V(470,62,-210),tgt:V(260,57,-242),label:V(261,104,-239),hfov:50,via:[V(600,60,-366),V(600,60,-300)]},
+ {z:3,id:'large-wall',chip:'Side walls 2 + 3',n:'Wall 7',t:'Side walls 2 + 3',q:'Infosys + ServiceNow – A Partnership Engineering What’s Next',s:'Wall 2 56" × 110" · wall 3 89" × 110"',w:'Corner pier of the east window wall: wall 2 faces the office, wall 3 runs along the window',pos:V(125,60,305),tgt:V(-12,56,165),label:V(-1,100,175),hfov:40},
+ {z:3,id:'pillars',chip:'Side pillars',n:'Walls 8–10',t:'Side pillars P1–P3',q:'AI First. Industry First. Human Led.',s:'P1 + P2 48" × 80" · P3 32" × 80"',w:'Wall piers between the windows, above the sill line: P1 at the corner, P2 and P3 further along',pos:V(166,60,222),tgt:V(166,54,0),label:V(184,100,1),hfov:46},
+ {z:4,id:'meeting-4',chip:'Meeting room 4',n:'Wall 16',t:'Meeting room wall 4',q:'Design elements',s:'24" W × 80" H (print file is 108" H)',w:'Corridor towards the lounge, between a glass door and a glass room',pos:V(-90,52,-230),tgt:V(72,40,-230),label:V(71,72,-230),hfov:46,noBack:true},
+ {z:4,id:'outside-lounge',chip:'Outside the lounge',n:'Wall 11',t:'Wall outside lounge area',q:'Infosys Topaz, Infosys Cobalt, ServiceNow (option B)',s:'144" W × 80" H',w:'White corridor wall between the last glass door and the lounge entrance',pos:V(-95,52,-405),tgt:V(72,40,-488),label:V(71,74,-488),hfov:46},
+ {z:4,id:'lounge',chip:'Lounge wall',n:'Wall 12',t:'Lounge area – wall 2',q:'Where Work Flows – values across the city',s:'133" W × 78" H, above the wood slats',w:'Back wall of the lounge (war zone)',pos:V(70,60,-600),tgt:V(70,70,-760),label:V(70,100,-759),via:[V(24,60,-470),V(24,60,-545)]},
+];
+const TOUR=STOPS.map((_,i)=>i);
+const ARRIVAL={z:0,pos:V(-60,62,280),tgt:V(20,56,0)};
+const G=(z,v)=>{ const w=v.clone(); if(ZXF[z]) w.applyMatrix4(ZXF[z]); w.x+=ZX[z]; return w; };                               // local -> world
+const quatLook=(p,t,clamp)=>{ const d=t.clone().sub(p).normalize(); let pitch=Math.asin(d.y); if(clamp)pitch=Math.max(-.45,Math.min(.12,pitch)); return new THREE.Quaternion().setFromEuler(new THREE.Euler(pitch,Math.atan2(-d.x,-d.z),0,'YXZ')); };
+const ease=t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2;
+const sm=t=>t*t*(3-2*t);
+
+let cur=0, zone=0, fly=null, playing=false, holdT=0, tourIdx=0, hfov=38, fading=false;
+function setZone(z){ zone=z; const c=G(z,ZONES[z].c); sun.position.set(c.x-150,900,c.z+380); sun.target.position.copy(c); sun.target.updateMatrixWorld(); }
+function pose(p,t,z){ camera.position.copy(G(z,p)); camera.quaternion.copy(quatLook(G(z,p),G(z,t))); }
+
+const fadeEl=document.getElementById('fade');
+function fadeThen(text,fn){ if(CAP){ fn(); return; } fading=true; document.getElementById('fz').textContent=text; fadeEl.style.opacity=1;
+  setTimeout(()=>{ fn(); requestAnimationFrame(()=>{ fadeEl.style.opacity=0; setTimeout(()=>fading=false,350); }); },420); }
+function flyTo(i){
+  const s=STOPS[i];
+  const p=STOPS[cur], lk=s.link&&p&&p!==s&&s.link[p.id];                // a linked neighbour on the same floor: walk, no fade
+  if(s.z!==zone&&!lk){ fadeThen(ZONES[s.z].name,()=>{ setZone(s.z); pose(ZONES[s.z].entry.pos,ZONES[s.z].entry.tgt,s.z); startFly(i,null); }); setStop(i); return; }
+  if(s.z!==zone) setZone(s.z);
+  startFly(i,lk?null:p,lk);
+}
+function startFly(i,prev,link){
+  const s=STOPS[i], from=camera.position.clone();
+  const back=(prev&&prev!==s&&prev.z===s.z&&prev.via&&!prev.noBack)?[...prev.via].reverse():[];
+  const pts=[from,...back.map(v=>G(s.z,v)),...(link||s.via||[]).map(v=>G(s.z,v)),G(s.z,s.pos)];
+  for(let k=pts.length-2;k>0;k--) if(pts[k].distanceTo(pts[k+1])<6) pts.splice(k,1);
+  const curve=pts.length>2?new THREE.CatmullRomCurve3(pts,false,'centripetal'):new THREE.LineCurve3(pts[0],pts[1]);
+  const len=curve.getLength(); const dur=Math.min(5,Math.max(2.2,len/110));
+  fly={curve,dur,t:0,qA:camera.quaternion.clone(),qB:quatLook(G(s.z,s.pos),G(s.z,s.tgt)),i,via:pts.length>2,f0:hfov,f1:s.hfov||38};
+  setStop(i);
+}
+function stepFly(dt){
+  fly.t+=dt; const u=Math.min(1,fly.t/fly.dur), e=ease(u);
+  const p=fly.curve.getPointAt(e); camera.position.copy(p);
+  let q;
+  if(fly.via){ const look=fly.curve.getPointAt(Math.min(1,e+.05)).sub(p); look.y*=.5; const qT=look.lengthSq()>4?quatLook(p,p.clone().add(look),true):fly.qB;
+    q=e<.2?fly.qA.clone().slerp(qT,sm(e/.2)):e>.62?qT.clone().slerp(fly.qB,sm((e-.62)/.38)):qT; }
+  else q=fly.qA.clone().slerp(fly.qB,sm(u));
+  camera.quaternion.copy(q);
+  hfov=fly.f0+(fly.f1-fly.f0)*sm(u); applyFov();
+  if(u>=1){ fly=null; holdT=0; }
+}
+
+// ---------- UI ----------
+const $=id=>document.getElementById(id);
+$('stops').innerHTML=STOPS.map((s,i)=>`<button class="chip" id="chip-${s.id}" data-i="${i}"><b>${i+1}</b>${s.chip}</button>`).join('');
+$('stops').addEventListener('click',e=>{ const b=e.target.closest('.chip'); if(!b)return; stopPlay(); flyTo(+b.dataset.i); });
+function setStop(i){ cur=i; const s=STOPS[i]; $('in').textContent=`${ZONES[s.z].name} · ${s.n}`; $('it').textContent=s.t; $('iq').textContent=s.q; $('is').textContent=s.s; $('iw').textContent=s.w;
+  $('opt').classList.toggle('on',!!s.opt);
+  document.querySelectorAll('.chip').forEach((c,k)=>c.setAttribute('aria-current',k===i)); $('chip-'+s.id).scrollIntoView({block:'nearest',inline:'nearest'});
+  document.querySelectorAll('#plan .z').forEach(el=>el.classList.toggle('cur',+el.dataset.z===s.z)); try{history.replaceState(null,'','#'+s.id)}catch{} }
+$('opt').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b)return; const o=b.dataset.o; W.w11.material.map=W.w11.material.emissiveMap=o==='a'?T.w11a:T.w11b; W.w11.material.needsUpdate=true; $('opt').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b)); });
+function stopPlay(){ playing=false; $('play').textContent='Play tour'; }
+function startTour(){ fly=null; const go=()=>{ setZone(0); pose(ARRIVAL.pos,ARRIVAL.tgt,0); hfov=38; applyFov(); setStop(0); playing=true; tourIdx=-1; holdT=0; $('play').textContent='Pause tour'; }; if(zone!==0) fadeThen(ZONES[0].name,go); else go(); }
+$('play').onclick=()=>{ if(playing){stopPlay();return;} startTour(); };
+addEventListener('keydown',e=>{ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){ stopPlay(); flyTo((cur+(e.key==='ArrowRight'?1:STOPS.length-1))%STOPS.length); } keys[e.key.toLowerCase()]=1; });
+const keys={}; addEventListener('keyup',e=>keys[e.key.toLowerCase()]=0);
+// labels for the other walls in the same zone
+const labels=STOPS.map((s,i)=>{ const el=document.createElement('div'); el.className='lbl'; el.innerHTML=`<i>${i+1}</i>${s.chip}`; el.onclick=()=>{stopPlay();flyTo(i);}; $('labels').append(el); return {s,el,p:G(s.z,s.label)}; });
+const ray=new THREE.Raycaster();
+function updateLabels(){
+  for(const {s,el,p} of labels){ let vis=!fading&&ZX[s.z]===ZX[zone]&&STOPS[cur]!==s; let v;
+    if(vis){ v=p.clone().project(camera); vis=v.z<1&&Math.abs(v.x)<1.05&&Math.abs(v.y)<1.05; }
+    if(vis){ const d=camera.position.distanceTo(p); ray.set(camera.position,p.clone().sub(camera.position).normalize()); ray.far=d-4; vis=ray.intersectObjects(statics,false).length===0; }
+    el.style.opacity=vis?1:0; el.style.pointerEvents=vis?'auto':'none';
+    if(v){ el.style.left=(v.x*.5+.5)*innerWidth+'px'; el.style.top=(-v.y*.5+.5)*innerHeight+'px'; } }
+}
+// zone map – schematic, after the B37 second-floor hoteling plan
+const plan=$('plan');
+const zoneBox=[[118,168,64,36,'Entrance'],[78,118,0,0,'Collab zone'],[14,22,150,50,'Meeting + presentation'],[176,86,110,70,'Window side'],[10,172,84,32,'Lounge']];
+plan.innerHTML=`<style>#plan .z rect,#plan .z circle{fill:#22344a;stroke:#3d5470;stroke-width:1.5}#plan .z.cur rect,#plan .z.cur circle{fill:#1b8fd6;stroke:#9fd8ff}#plan .z text{fill:#cfe0ef;font:600 11px Inter;text-anchor:middle}#plan .z.cur text{fill:#fff}</style>
+<path d="M8 14 H160 V8 H292 V196 H160 V202 H8 Z" fill="#0e1d2e" stroke="#4a5d73" stroke-width="2"/>
+<path d="M160 8 V202" stroke="#33475d" stroke-dasharray="4 4"/>
+${zoneBox.map(([x,y,w,h,n],z)=>z===1?`<g class="z" data-z="1"><circle cx="${x}" cy="${y}" r="30"/><path d="M${x-30} ${y} H${x+30}" stroke="#0e1d2e" stroke-width="3"/><text x="${x}" y="${y+46}">${n}</text></g>`
+ :`<g class="z" data-z="${z}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5"/><text x="${x+w/2}" y="${y+h/2+4}"${z===2?` transform="rotate(-90 ${x+w/2} ${y+h/2})"`:''}>${n}</text></g>`).join('')}`;
+plan.addEventListener('click',e=>{ const g=e.target.closest('.z'); if(!g)return; const z=+g.dataset.z; stopPlay(); flyTo(STOPS.findIndex(s=>s.z===z)); });
+
+// ---------- look / walk controls ----------
+let drag=null;
+canvas.addEventListener('pointerdown',e=>{ drag={x:e.clientX,y:e.clientY}; canvas.setPointerCapture(e.pointerId); if(fly){fly=null;} stopPlay(); });
+canvas.addEventListener('pointerup',()=>drag=null);
+canvas.addEventListener('pointermove',e=>{ if(!drag)return; const dx=e.clientX-drag.x, dy=e.clientY-drag.y; drag={x:e.clientX,y:e.clientY}; hideHint();
+  const eu=new THREE.Euler().setFromQuaternion(camera.quaternion,'YXZ'); eu.y+=dx*.004; eu.x=Math.max(-1.1,Math.min(1.1,eu.x+dy*.004)); camera.quaternion.setFromEuler(eu); });
+canvas.addEventListener('wheel',e=>{ e.preventDefault(); stopPlay(); fly=null; hideHint(); walkBy(-e.deltaY*.35); },{passive:false});
+function walkBy(d){ const f=V(0,0,-1).applyQuaternion(camera.quaternion); f.y=0; f.normalize(); camera.position.addScaledVector(f,d); }
+let hinted=false; function hideHint(){ if(!hinted){hinted=true; $('hint').style.opacity=0;} }
+
+// ---------- loop ----------
+function applyFov(){ camera.fov=Math.min(90,Math.max(52,2*Math.atan(Math.tan(hfov*Math.PI/180)/camera.aspect)*180/Math.PI)); camera.updateProjectionMatrix(); }
+function resize(w=innerWidth,h=innerHeight){ renderer.setSize(w,h,false); camera.aspect=w/h; applyFov(); }
+addEventListener('resize',()=>{ if(!CAP) resize(); }); resize();
+function step(dt){
+  if(fly) stepFly(dt);
+  else if(playing&&!fading){ holdT+=dt; const hold=tourIdx<0?.8:4.2; if(holdT>hold){ tourIdx++; if(tourIdx>=TOUR.length){ stopPlay(); } else { holdT=-99; flyTo(TOUR[tourIdx]); } } }
+  if(!fly&&holdT<-50&&!fading) holdT=0;
+  const w=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0); if(w&&!fly) walkBy(w*90*dt);
+}
+function frame(){ renderer.render(scene,camera); if(!CAP){ updateLabels(); } }
+let last=performance.now();
+function loop(now){ const dt=Math.min(.05,(now-last)/1000); last=now; step(dt); frame(); requestAnimationFrame(loop); }
+{ const i=Math.max(0,STOPS.findIndex(s=>'#'+s.id===location.hash)); const s=STOPS[i]; setZone(s.z); setStop(i); hfov=s.hfov||38; applyFov(); pose(s.pos,s.tgt,s.z); }
+if(!CAP) requestAnimationFrame(loop);
+
+// ---------- capture hooks (local rendering of stills only) ----------
+if(CAP) window.CAPT={ready, resize, step, frame, STOPS,
+  still(i){ fly=null; const s=STOPS[i]; setZone(s.z); setStop(i); hfov=s.hfov||38; applyFov(); pose(s.pos,s.tgt,s.z); frame(); },
+  option(o){ W.w11.material.map=W.w11.material.emissiveMap=o==='a'?T.w11a:T.w11b; W.w11.material.needsUpdate=true; },
+  startTour, get playing(){return playing||!!fly;}, get stop(){return cur;}, get zone(){return zone;}, get pos(){return camera.position.clone();},
+  renderer, camera};
+}
+</script>
+</body>
+</html>
